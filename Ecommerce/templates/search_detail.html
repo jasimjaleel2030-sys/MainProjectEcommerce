@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container w-75 p-5 mt-5 text-light border border-1 shadow" style="background-color: #b0b435">
+<h2 class="text-center">Detail</h2>
+   {% for i in product %}
+    <h3>{{i.name}}</h3>
+    <h3>Price:{{i.price}}</h3>
+    <img src="{{i.image.url}}" width="200">
+    {% endfor %}
+</div>
+{% endblock %}

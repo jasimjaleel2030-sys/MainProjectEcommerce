@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container w-75 p-5 mt-5 text-light border border-1 shadow" style="background-color: #b0b435">
+<h2 class="text-center">Signup!</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{form | crispy}}
+        <div class="d-flex justify-content-center">
+            <input type="submit">
+        </div>
+    </form>
+</div>
+{% endblock %}

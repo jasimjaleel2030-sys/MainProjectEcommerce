@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container w-75 p-5 mt-5 mb-5 text-light border border-1 shadow" style="background-color: #b0b435">
+<h2 class="text-center">Your Past Orders</h2>
+    {% for i in orders %}
+    {% for j in i.order_items.all %}
+    <div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-4">
+      <img src="{{j.product.image.url}}" class="img-fluid rounded-start" alt="...">
+    </div>
+    <div class="col-md-8">
+      <div class="card-body">
+        <h5 class="card-title">{{j.product.name}}</h5>
+        <h3 class="card-title">Quantity: {{j.quantity}}</h3>
+        <h5 class="card-title">Order_Date: {{i.ordered_date}}</h5>
+        <h5 class="card-title">Delivery status: {{i.delivery_status}}</h5>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+    {% endfor %}
+    {% endfor %}
+</div>
+{% endblock %}
